@@ -1,0 +1,264 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+
+const steps = [
+  { icon: "📧", title: "Connect your email", text: "Point RenewOn at Gmail or Outlook. You stay in control — nothing is saved without your say-so." },
+  { icon: "🔎", title: "RenewOn scans", text: "It reads past renewal notices, invoices, subscriptions, price rises and card-expiry warnings — and builds a timeline." },
+  { icon: "✅", title: "You review", text: "See discovered renewals, providers, documents and dates. Keep what matters, ignore the rest." },
+  { icon: "🔔", title: "Stay ahead", text: "RenewOn watches for what's due, what changed, and what might fail — so nothing expires unnoticed." },
+];
+
+// What RenewOn helps you keep on top of — a sample, not a fixed list.
+const watches = [
+  "Car & home insurance", "Passports & visas", "Driving licence", "Domains & SSL",
+  "Warranties", "Car tax · NCT · MOT", "Broadband & mobile", "Utility contracts",
+  "Mortgage fixed rates", "Gym & memberships", "Kids' clubs & school", "Subscriptions",
+  "Failed payments", "Expiring cards", "Price-increase notices", "Boiler service",
+];
+
+const trust = [
+  { icon: "🔒", title: "Private by default", text: "Your renewals form a private graph for you — not a profile to sell." },
+  { icon: "🧭", title: "You decide", text: "Choose what to save, what to ignore, and what to delete. Discovery is always reversible." },
+  { icon: "💚", title: "Honest business", text: "We make money from useful software and automation — never from selling your data." },
+];
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>All your renewals <span class="accent">in one place.</span></h1>
+      <p class="lede">
+        Never let insurance, passports, subscriptions, domains, memberships or
+        important documents expire unnoticed. RenewOn discovers your renewals,
+        watches for failed payments and price rises, and keeps providers,
+        documents, assets and dates connected — in a private graph you control.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/login">Join early access</a>
+        <a class="btn btn-secondary" href="#how-it-works">See how it works</a>
+      </div>
+
+      <p class="microcopy">🔎 Discovers renewals from email · 🔒 Your data stays yours · 🆓 Free to start</p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how-it-works" class="section">
+    <div class="container">
+      <div class="text-center section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>From inbox to peace of mind</h2>
+      </div>
+      <div class="grid grid-4">
+        {steps.map((s) => (
+          <div class="step">
+            <span class="step-icon" aria-hidden="true">{s.icon}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- What RenewOn watches -->
+  <section class="section soft">
+    <div class="container">
+      <div class="text-center section-head">
+        <p class="eyebrow">Everything that renews</p>
+        <h2>One hub for real life</h2>
+        <p class="sub">If it renews, expires, or quietly bills you — RenewOn helps you stay on top of it.</p>
+      </div>
+      <ul class="chips" aria-label="Examples of what RenewOn tracks">
+        {watches.map((w) => <li class="chip">{w}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="section">
+    <div class="container">
+      <div class="text-center section-head">
+        <p class="eyebrow">What you get</p>
+        <h2>Built now — and coming soon</h2>
+      </div>
+
+      <div class="grid grid-2 featured">
+        <ServiceCard
+          icon="🔎"
+          title="Discover renewals from email"
+          examples="Connect Gmail or Outlook and RenewOn surfaces renewal notices, invoices, subscriptions, price rises and card-expiry warnings from your history. Designed for review-and-approve — nothing is saved without you."
+          status="soon"
+        />
+        <ServiceCard
+          icon="🔔"
+          title="Monitor payments & expiry"
+          examples="RenewOn keeps watching for failed recurring payments, expiring cards, contract-ending notices and price increases — and flags what's at risk before it bites."
+          status="soon"
+        />
+        <ServiceCard
+          icon="🕸️"
+          title="Your private renewal graph"
+          examples="Providers, documents, assets, payment methods and dates — connected. Save discovered items into Contactius, Calendarius, Assetus and Documentus, all under your control."
+          status="soon"
+        />
+        <ServiceCard
+          icon="🧩"
+          title="Powered by the Sneat ecosystem"
+          examples="RenewOn builds on Sneat's modules and hands off to ReQuoter when it's time to compare, switch or renegotiate at renewal. Explore the platform it's built on."
+          status="live"
+          href="https://sneat.co"
+          cta="Explore Sneat"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust -->
+  <section id="trust" class="section soft">
+    <div class="container">
+      <div class="text-center section-head">
+        <p class="eyebrow">Your data</p>
+        <h2>Your graph. Your control.</h2>
+        <p class="sub">
+          RenewOn helps you build a private graph of your renewals, providers,
+          documents and important dates. We don't build our business on selling
+          your data. You choose what to save, what to ignore, and what to delete.
+        </p>
+      </div>
+      <div class="grid grid-3 why">
+        {trust.map((t) => (
+          <div class="why-tile">
+            <span aria-hidden="true">{t.icon}</span>
+            <h3>{t.title}</h3>
+            <p>{t.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="section cta-band">
+    <div class="container text-center">
+      <h2>Never let anything important expire.</h2>
+      <p>Join early access — it's free to start, and your data stays yours.</p>
+      <a class="btn btn-primary" href="/login">Join early access</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    background: linear-gradient(
+      135deg,
+      var(--brand-hero-1) 0%,
+      var(--brand-hero-2) 100%
+    );
+    padding-block: var(--space-5);
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+  }
+  .hero .accent {
+    color: var(--color-accent);
+  }
+  .lede {
+    font-size: 1.15rem;
+    max-width: 56ch;
+    margin-inline: auto;
+    color: var(--brand-ink);
+    opacity: 0.82;
+  }
+  .cta-row {
+    display: flex;
+    gap: var(--space-2);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: var(--space-3);
+  }
+  .microcopy {
+    margin-top: var(--space-2);
+    margin-bottom: 0;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+  .section-head .sub {
+    max-width: 60ch;
+    margin-inline: auto;
+    color: var(--color-text-muted);
+  }
+
+  .step {
+    text-align: center;
+    padding: var(--space-2);
+  }
+  .step-icon {
+    font-size: 2rem;
+    display: block;
+  }
+  .step h3 {
+    font-size: 1.1rem;
+    margin-top: 0.4rem;
+  }
+
+  /* What RenewOn watches — chips */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 900px;
+    margin-inline: auto;
+  }
+  .chip {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--brand-radius-pill);
+    padding: 0.45rem 0.95rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--brand-ink);
+  }
+
+  .featured {
+    align-items: stretch;
+    max-width: 880px;
+    margin-inline: auto;
+  }
+
+  .why-tile {
+    background: var(--brand-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--brand-radius);
+    padding: var(--space-3);
+    text-align: center;
+  }
+  .why-tile span {
+    font-size: 1.6rem;
+  }
+  .why-tile h3 {
+    font-size: 1.05rem;
+    margin: 0.4rem 0 0.3rem;
+  }
+  .why-tile p {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  .cta-band {
+    background: var(--brand-soft);
+    text-align: center;
+  }
+  .cta-band .btn {
+    margin-top: var(--space-1);
+  }
+</style>
