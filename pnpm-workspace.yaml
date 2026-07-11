@@ -1,3 +1,11 @@
+# Bound workspace-member discovery to the real source packages. Without this,
+# pnpm globs every package.json — including build-output copies under dist/ —
+# so a `pnpm install` after a build fails with ERR_PNPM_OUTDATED_LOCKFILE.
+# `landings/` is its own separate workspace and is intentionally excluded.
+packages:
+  - 'apps/*'
+  - 'libs/**'
+
 # Pin the Angular framework to the platform's proven 21.2.9 so transitive
 # `^21.x` peers (e.g. @sneat/*) don't re-resolve to a newer patch that the
 # CI minimum-release-age supply-chain policy rejects. Matches sibling products
