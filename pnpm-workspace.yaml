@@ -4,6 +4,9 @@
 # (e.g. remindius). Revisit when the platform moves Angular forward.
 overrides:
   '@angular-devkit/core': 21.2.7
+  '@eslint/eslintrc': 3.3.5
+  '@eslint/js': 9.39.4
+  eslint: 9.39.4
   '@angular/animations': 21.2.9
   '@angular/common': 21.2.9
   '@angular/compiler': 21.2.9
@@ -26,6 +29,7 @@ allowBuilds:
   nx: true
   protobufjs: true
   unrs-resolver: true
+minimumReleaseAge: 1440
 minimumReleaseAgeExclude:
   - '@sneat/*'
 onlyBuiltDependencies:
