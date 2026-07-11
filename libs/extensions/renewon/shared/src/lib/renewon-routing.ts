@@ -4,6 +4,14 @@ import { Route } from '@angular/router';
 
 export const renewonRoutes: Route[] = [
   {
+    path: 'renewals',
+    data: { title: 'Renewals' },
+    loadComponent: () =>
+      import('./pages/renewals/renewals-dashboard-page.component').then(
+        (m) => m.RenewalsDashboardPageComponent,
+      ),
+  },
+  {
     path: 'lists',
     data: { title: 'Lists' },
     // canActivate: [AuthGuard],

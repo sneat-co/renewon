@@ -29,6 +29,18 @@
     </ion-select>
   </ion-item>
 
+  <!-- RenewOn dashboard: the space's renewals. -->
+  <ion-item
+    tappable
+    [routerLink]="spacePageUrl('renewals')"
+    routerDirection="root"
+    [disabled]="$disabled()"
+    (click)="closeMenu()"
+  >
+    <ion-icon name="refresh-outline" slot="start" />
+    <ion-label>Renewals</ion-label>
+  </ion-item>
+
   <!-- Lists of the selected space. -->
   <ion-item
     tappable

@@ -26,7 +26,7 @@ export const renewonSpaceRoutes: Route[] = [
       {
         path: '',
         pathMatch: 'full',
-        redirectTo: 'lists',
+        redirectTo: 'renewals',
       },
       ...renewonRoutes,
     ],

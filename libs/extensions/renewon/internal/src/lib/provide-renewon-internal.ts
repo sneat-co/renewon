@@ -1,6 +1,6 @@
 import { Provider } from '@angular/core';
 import { RENEWON_SERVICE } from '@sneat/extension-renewon-contract';
-import { ListService } from './services';
+import { ListService, RenewalService } from './services';
 
 // The extension's single root register function: binds EVERY always-on contract
 // token to its concrete implementation in one place, so a host enables the whole
@@ -14,5 +14,9 @@ import { ListService } from './services';
 // README "Wiring extension services (DI)" section and the frontend-apps standard:
 // https://github.com/sneat-co/sneat-libs/blob/main/docs/extension-standards/frontend-apps.md
 export function provideRenewOnInternal(): Provider[] {
-  return [ListService, { provide: RENEWON_SERVICE, useExisting: ListService }];
+  return [
+    ListService,
+    { provide: RENEWON_SERVICE, useExisting: ListService },
+    RenewalService,
+  ];
 }
