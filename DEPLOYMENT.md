@@ -22,14 +22,21 @@ gh run watch -R sneat-co/renewon
 
 This is exactly how sibling products (e.g. `remindius`) go live. Local
 `wrangler deploy` (below) is only a fallback for someone with their own
-Cloudflare token. **Two prerequisites before a run will succeed:**
+Cloudflare token.
 
-1. **The app must compile** — CI runs `pnpm build` = landing **+** `nx build
-   renewon-app`. Currently the app build fails on **Angular 21.2.18** (a Renovate
-   bump; see [Known blockers](#known-blockers)). Fix that first, or the run fails
-   at the app step.
-2. **`renewon.app` must be an active Cloudflare zone** with the custom domain
-   attachable (needs `Zone:DNS:Edit` once — see below).
+**Prerequisite: `renewon.app` must be an active Cloudflare zone** with the custom
+domain attachable (needs `Zone:DNS:Edit` once — see below). This is the only real
+blocker to a first deploy; `remindius` had the same one-time setup.
+
+> **On the app build:** CI runs `pnpm build` = landing **+** `nx build
+> renewon-app`. Locally in the dev sandbox that `nx build` fails with TS2345 in
+> the placeholder list scaffold — but this reproduces on the **pristine template**
+> and on `remindius` too, and **CI builds all of them fine** (remindius is live
+> with working app routes `/login`, `/my` → 200). So it's a local
+> dependency-resolution discrepancy, **not** a deploy blocker. If a CI run ever
+> does fail at the app step, align this repo's `@angular/*` and `@sneat/*`
+> versions with `remindius`'s known-good set (this repo's lockfile was reconciled
+> to newer versions during bootstrap).
 
 ## At a glance
 
@@ -45,22 +52,18 @@ Cloudflare token. **Two prerequisites before a run will succeed:**
 | CI workflow | `.github/workflows/deploy-landings.yml` (manual `workflow_dispatch`) |
 
 The landing builds cleanly and emits `renewon.app` canonical URLs +
-`sitemap-index.xml`. The app build and Cloudflare zone are the remaining work.
+`sitemap-index.xml`. The Cloudflare zone is the remaining work before deploy.
 
 ## Known blockers
 
-- **App build fails on Angular 21.2.18.** Renovate bumped `@angular/core`
-  21.2.9 → 21.2.18 (PR #2); at 21.2.18 the scaffold's
-  `inject<XServiceWithSpaceItem>(X_SERVICE)` pattern no longer type-checks
-  (`InjectionToken<X>` not assignable to `ProviderToken<X>`) — 4 TS2345 errors in
-  the placeholder list scaffold. Sibling `remindius` compiles only because it's
-  still on 21.2.9. Fix by either pinning Angular back to 21.2.9 (matches the
-  known-good sibling; Renovate will re-propose the bump) or making the inject
-  pattern robust to 21.2.18 in the template (see the note in the repo README /
-  the sneat-ext-template issue). Until fixed, CI `pnpm build` fails at the app
-  step; `pnpm run build:landing` is unaffected.
 - **`renewon.app` is not an active Cloudflare zone yet** (does not resolve) — the
-  custom domain still needs attaching (one-time, `Zone:DNS:Edit`).
+  custom domain still needs attaching (one-time, `Zone:DNS:Edit`). This is the
+  single thing standing between here and a first deploy.
+
+Non-blocker, for the record: local `nx build renewon-app` fails with TS2345 in
+the placeholder list scaffold, but this reproduces on the pristine
+`sneat-ext-template` and on the live `remindius`, and CI builds all of them — so
+it does not gate deployment (see the note above and `sneat-ext-template` PR #5).
 
 ## One-time setup
 
