@@ -6,6 +6,31 @@ signed-in Angular app is mounted at the root of the same origin and split by
 `landings/worker.js`. This file is the quick, RenewOn-specific runbook; the full
 routing/permission reference is [`docs/HOSTING.md`](docs/HOSTING.md).
 
+## Deploy = the GitHub Action (the one way)
+
+**Deployment runs in CI, not from your laptop.** Trigger the **"Deploy landings +
+app (Cloudflare)"** workflow — it uses the shared `sneat-co/cicd` reusable
+workflow with **org-level** Cloudflare credentials (`CLOUDFLARE_API_TOKEN` secret
++ `CLOUDFLARE_ACCOUNT_ID` variable), so **no local `wrangler login` is needed**:
+
+```sh
+gh workflow run "Deploy landings + app (Cloudflare)" -R sneat-co/renewon --ref main
+gh run watch -R sneat-co/renewon
+```
+
+(or GitHub → Actions → *Deploy landings + app (Cloudflare)* → **Run workflow**.)
+
+This is exactly how sibling products (e.g. `remindius`) go live. Local
+`wrangler deploy` (below) is only a fallback for someone with their own
+Cloudflare token. **Two prerequisites before a run will succeed:**
+
+1. **The app must compile** — CI runs `pnpm build` = landing **+** `nx build
+   renewon-app`. Currently the app build fails on **Angular 21.2.18** (a Renovate
+   bump; see [Known blockers](#known-blockers)). Fix that first, or the run fails
+   at the app step.
+2. **`renewon.app` must be an active Cloudflare zone** with the custom domain
+   attachable (needs `Zone:DNS:Edit` once — see below).
+
 ## At a glance
 
 | Thing | Value |
@@ -19,28 +44,30 @@ routing/permission reference is [`docs/HOSTING.md`](docs/HOSTING.md).
 | Deploy command (local) | `cd landings && npx wrangler deploy --config wrangler.jsonc` |
 | CI workflow | `.github/workflows/deploy-landings.yml` (manual `workflow_dispatch`) |
 
-The landing already builds cleanly and emits `renewon.app` canonical URLs +
-`sitemap-index.xml`. What remains is Cloudflare account wiring, which needs
-credentials this environment does not have.
+The landing builds cleanly and emits `renewon.app` canonical URLs +
+`sitemap-index.xml`. The app build and Cloudflare zone are the remaining work.
 
-## Current status / blockers
+## Known blockers
 
-- **`wrangler` is not authenticated here** (`wrangler whoami` → not logged in), so
-  no deploy was attempted from this session.
-- **The `renewon` GitHub repo does not exist yet** under `github.com/sneat-co`, so
-  CI can't run. Create it and push (see below).
-- **`renewon.app` must be an active zone** in the Sneat Cloudflare account before a
-  custom domain can be attached.
+- **App build fails on Angular 21.2.18.** Renovate bumped `@angular/core`
+  21.2.9 → 21.2.18 (PR #2); at 21.2.18 the scaffold's
+  `inject<XServiceWithSpaceItem>(X_SERVICE)` pattern no longer type-checks
+  (`InjectionToken<X>` not assignable to `ProviderToken<X>`) — 4 TS2345 errors in
+  the placeholder list scaffold. Sibling `remindius` compiles only because it's
+  still on 21.2.9. Fix by either pinning Angular back to 21.2.9 (matches the
+  known-good sibling; Renovate will re-propose the bump) or making the inject
+  pattern robust to 21.2.18 in the template (see the note in the repo README /
+  the sneat-ext-template issue). Until fixed, CI `pnpm build` fails at the app
+  step; `pnpm run build:landing` is unaffected.
+- **`renewon.app` is not an active Cloudflare zone yet** (does not resolve) — the
+  custom domain still needs attaching (one-time, `Zone:DNS:Edit`).
 
 ## One-time setup
 
-1. **Create the GitHub repo and push** (from this repo root):
-   ```sh
-   gh repo create sneat-co/renewon --private --source=. --remote=origin --push
-   ```
-   CI auth is org-level: the `sneat-co` org provides `CLOUDFLARE_API_TOKEN`
-   (secret) and `CLOUDFLARE_ACCOUNT_ID` (variable) to the shared
-   `sneat-co/cicd` reusable workflow — no per-repo secrets needed.
+1. **Repo** — already at `github.com/sneat-co/renewon` (private). CI auth is
+   org-level: the `sneat-co` org provides `CLOUDFLARE_API_TOKEN` (secret) and
+   `CLOUDFLARE_ACCOUNT_ID` (variable) to the shared `sneat-co/cicd` reusable
+   workflow — no per-repo secrets needed.
 
 2. **Ensure `renewon.app` is an active Cloudflare zone** (domain registered,
    nameservers pointed at Cloudflare). If not, add the zone in the dashboard first.
