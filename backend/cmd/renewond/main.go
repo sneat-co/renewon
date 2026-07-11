@@ -1,20 +1,43 @@
-// Command renewond is the RenewOn backend dev/E2E server. Production wires the
-// renewon module into the shared sneat-go server instead (see PLAN.md).
+// Command renewond is the RenewOn backend dev/E2E server. It assembles the
+// renewon Handler with DEV adapters (in-memory dalgo store, a fixed dev user,
+// allow-all space access) so the write endpoints work without real auth locally.
+// Production wires the renewon module into the shared sneat-go server with the
+// real Firebase-token identity + space-membership adapters (see PLAN.md).
 package main
 
 import (
+	"context"
 	"log"
 	"net/http"
 	"os"
+
+	"github.com/dal-go/dalgo/adapters/dalgo2memory"
+	"github.com/sneat-co/renewon/backend/renewon"
 )
 
+// devIdentity treats every request as a fixed dev user (no real auth locally).
+type devIdentity struct{}
+
+func (devIdentity) UserID(context.Context, string) (string, bool) { return "dev-user", true }
+
+// devAccess treats the dev user as a member of every space.
+type devAccess struct{}
+
+func (devAccess) IsMember(context.Context, string, string) (bool, error) { return true, nil }
+
 func main() {
+	store := renewon.NewDalgoStore(dalgo2memory.NewDB())
+	svc := renewon.NewService(store, devAccess{})
+	handler := renewon.NewHandler(svc, devIdentity{})
+
 	mux := http.NewServeMux()
-	mux.HandleFunc("POST /v0/api4renewon/about", func(w http.ResponseWriter, _ *http.Request) {
-		_, _ = w.Write([]byte("renewond ok"))
+	handler.Register(mux)
+	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {
+		_, _ = w.Write([]byte("ok"))
 	})
+
 	addr := ":" + envOr("PORT", "8080")
-	log.Printf("renewond listening on %s", addr)
+	log.Printf("renewond listening on %s (store=memory, DEV identity)", addr)
 	log.Fatal(http.ListenAndServe(addr, mux))
 }
 
