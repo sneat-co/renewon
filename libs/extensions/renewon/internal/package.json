@@ -9,11 +9,11 @@
     "@angular/common": "^21.0.0",
     "@angular/fire": "^20.0.0",
     "rxjs": "^7.0.0",
-    "@sneat/api": "^0.9.0",
-    "@sneat/core": "^0.9.0",
-    "@sneat/space-models": "^0.9.0",
-    "@sneat/space-services": "^0.9.0",
-    "@sneat/extension-renewon-contract": "^0.0.1",
+    "@sneat/api": "^0.22.1",
+    "@sneat/core": "^0.22.1",
+    "@sneat/space-models": "^0.22.1",
+    "@sneat/space-services": "^0.22.1",
+    "@sneat/extension-renewon-contract": "workspace:*",
     "vitest": "^4.0.9"
   },
   "sideEffects": false
