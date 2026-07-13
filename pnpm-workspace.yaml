@@ -1,7 +1,3 @@
-# Bound workspace-member discovery to the real source packages. Without this,
-# pnpm globs every package.json — including build-output copies under dist/ —
-# so a `pnpm install` after a build fails with ERR_PNPM_OUTDATED_LOCKFILE.
-# `landings/` is its own separate workspace and is intentionally excluded.
 packages:
   - 'apps/*'
   - 'libs/**'
@@ -21,9 +17,9 @@ overrides:
   # eslint family: hold at the last release old enough to pass the CI
   # minimum-release-age policy (Renovate merged newer patches too early, before
   # the shared 3-day gate landed). Droppable once the lockfile ages past them.
-  '@eslint/eslintrc': 3.3.5
-  '@eslint/js': 9.39.4
-  eslint: 9.39.4
+  '@eslint/eslintrc': 3.3.6
+  '@eslint/js': 9.39.5
+  eslint: 9.39.5
 allowBuilds:
   '@firebase/util': true
   '@parcel/watcher': true
