@@ -93,11 +93,9 @@
   },
   "release": {
     "projects": [
-      "ext-renewon-contract",
-      "ext-renewon-internal",
-      "ext-renewon-shared"
+      "ext-renewon-runtime"
     ],
-    "projectsRelationship": "independent",
+    "projectsRelationship": "fixed",
     "docker": {
       "skipVersionActions": true
     },

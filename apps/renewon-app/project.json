@@ -5,8 +5,8 @@
   "prefix": "renewon",
   "sourceRoot": "apps/renewon-app/src",
   "tags": [
-    "type:app",
-    "scope:renewon"
+    "domain:renewon",
+    "layer:app"
   ],
   "targets": {
     "build": {

@@ -9,7 +9,8 @@ import {
 } from '@sneat/app';
 import type { SneatApp } from '@sneat/core';
 import { authRoutes } from '@sneat/auth-ui';
-import { provideRenewOnInternal } from '@sneat/extension-renewon-internal';
+import { provideContactus } from '@sneat/extension-contactus';
+import { provideRenewOn } from '@sneat/extension-renewon';
 import { App } from './app/app';
 import { appRoutes } from './app/app.routes';
 import { renewonAppEnvironmentConfig } from './environments/environment';
@@ -27,8 +28,9 @@ bootstrapApplication(App, {
     // which provides the same token (Angular = last-provider-wins).
     { provide: SneatApiBaseUrl, useValue: 'https://api.sneat.cloud/v0/' },
     // Bind the template contract token (RENEWON_SERVICE) to its concrete
-    // implementation. The app is the composition root and may wire -internal.
-    ...provideRenewOnInternal(),
+    // implementation. The app is the composition root and may wire the runtime.
+    ...provideContactus(),
+    ...provideRenewOn(),
     // `as SneatApp`: the template's placeholder appId isn't in @sneat/core's
     // SneatApp union yet. Remove the cast once @sneat/core allows any string
     // (or once the renamed app's id is registered).

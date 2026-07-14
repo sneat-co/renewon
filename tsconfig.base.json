@@ -15,14 +15,8 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@sneat/extension-renewon-contract": [
-        "./libs/extensions/renewon/contract/src/index.ts"
-      ],
-      "@sneat/extension-renewon-shared": [
-        "./libs/extensions/renewon/shared/src/index.ts"
-      ],
-      "@sneat/extension-renewon-internal": [
-        "./libs/extensions/renewon/internal/src/index.ts"
+      "@sneat/extension-renewon": [
+        "./libs/extensions/renewon/runtime/src/index.ts"
       ]
     }
   },
