@@ -3,9 +3,9 @@ module github.com/sneat-co/renewon/backend
 go 1.26
 
 require (
-	github.com/dal-go/dalgo v0.62.10
-	github.com/sneat-co/sneat-go-core v0.58.6
-	github.com/strongo/strongoapp v0.31.42
+	github.com/dal-go/dalgo v0.62.12
+	github.com/sneat-co/sneat-go-core v0.58.7
+	github.com/strongo/strongoapp v0.31.44
 )
 
 require (
