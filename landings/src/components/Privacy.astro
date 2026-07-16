@@ -1,0 +1,108 @@
+---
+/**
+ * The privacy PAGE — written as a deal, not a disclosure (vision §3.6). Ordinary
+ * people don't want legal text; they want to know what they're committing to.
+ * So: the short version, the promises, the give/get/never exchange, and the
+ * awkward questions answered plainly — including the ones most privacy pages
+ * hope you won't ask.
+ *
+ * Claims discipline: no encryption claim we can't stand behind, no promised
+ * legal notice, and the analytics line describes what the analytics component
+ * actually does.
+ */
+import GradientHero from './GradientHero.astro';
+import { localeHref, type LangCode } from '../i18n/languages';
+import type { Copy } from '../i18n/copy';
+
+interface Props {
+  locale: LangCode;
+  copy: Copy;
+}
+const { locale, copy } = Astro.props;
+const p = copy.privacyPage;
+---
+
+<GradientHero compact>
+  <p class="breadcrumb">
+    <a href={localeHref(locale, '/')}>{copy.breadcrumbHome}</a> · {p.breadcrumb}
+  </p>
+  <h1>{p.title}</h1>
+  <p class="lede">{p.lede}</p>
+</GradientHero>
+
+{/* The short version */}
+<section class="section">
+  <div class="container container-narrow">
+    <div class="section-head">
+      <p class="eyebrow">{p.short.eyebrow}</p>
+      <h2>{p.short.title}</h2>
+      <p>{p.short.lead}</p>
+    </div>
+
+    <div class="trust-grid">
+      {
+        p.promises.map((t) => (
+          <div class="trust-tile">
+            <h3><span aria-hidden="true">{t.emoji}</span> {t.title}</h3>
+            <p>{t.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+{/* The exchange — what you give, what you get, what we never do */}
+<section class="section section-tint">
+  <div class="container container-narrow">
+    <div class="section-head">
+      <p class="eyebrow">{p.exchange.eyebrow}</p>
+      <h2>{p.exchange.title}</h2>
+      <p>{p.exchange.lead}</p>
+    </div>
+
+    <div class="exchange">
+      <div class="exchange-col">
+        <h3>{p.exchange.giveHeading}</h3>
+        <ul>
+          {p.exchange.give.map((g) => <li>{g}</li>)}
+        </ul>
+      </div>
+      <div class="exchange-col">
+        <h3>{p.exchange.getHeading}</h3>
+        <ul>
+          {p.exchange.get.map((g) => <li>{g}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    <div class="never">
+      <p class="never-label">{p.exchange.neverLabel}</p>
+      <p>{p.exchange.never}</p>
+    </div>
+  </div>
+</section>
+
+{/* The awkward questions */}
+<section class="section">
+  <div class="container container-narrow">
+    <div class="section-head">
+      <p class="eyebrow">{p.answers.eyebrow}</p>
+      <h2>{p.answers.title}</h2>
+      <p>{p.answers.lead}</p>
+    </div>
+
+    <div class="qa">
+      {
+        p.questions.map((q) => (
+          <details>
+            <summary>{q.q}</summary>
+            <p>{q.a}</p>
+          </details>
+        ))
+      }
+    </div>
+
+    <p class="status-foot">{p.fineprint}</p>
+  </div>
+</section>

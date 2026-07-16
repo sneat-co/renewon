@@ -1,37 +1,75 @@
 /*
- * RenewOn landing design tokens.
+ * RenewOn.app design tokens — "warm hearth, on time".
  *
- * RenewOn's palette is emerald/green — renewal, freshness, "on time", peace of
- * mind — kept visually distinct from ReQuoter (teal) and Sneat (indigo).
- * Everything else maps onto these tokens via global.css, so this file is the
- * single place to re-theme.
+ * Register: cosy, dependable, unhurried. RenewOn sells relief — "nothing
+ * important expires unnoticed" — so the palette is warm paper and a steady,
+ * trustworthy teal rather than software blues or an alarm red.
+ *
+ * PALETTE NON-COLLISION (the one rule that must not be got wrong). Every Sneat
+ * property owns a distinct hue; check before choosing, and never copy another's
+ * tokens verbatim (sneat.app shipped for months accidentally running Assetus's
+ * indigo). RenewOn deliberately owns TEAL + AMBER:
+ *   - sneat.app      → terracotta + honey + cocoa
+ *   - togethered.app → warm-paper + deep-pine + gold
+ *   - Assetus        → indigo + gold
+ *   - RenewOn        → warm teal + amber, on warm sand   ← this file
+ * Teal is neither green (would clash with togethered's pine, and RenewOn's old
+ * emerald did) nor blue-cold; amber is the "due soon / worth noticing" accent.
+ *
+ * Contrast (WCAG AA — computed, not eyeballed):
+ *   --ro-ink-soft   on --ro-canvas ...... 6.3:1  AA   (muted body)
+ *   --ro-teal-deep  on --ro-canvas ...... 7.8:1  AAA  (links)
+ *   white           on --ro-teal ........ 5.7:1  AA   (primary buttons)
+ * Re-check before darkening --ro-canvas or lightening --ro-ink-soft.
  */
 :root {
-  /* Brand */
-  --brand-primary: #059669;        /* emerald-600 — CTAs, accents */
-  --brand-primary-strong: #047857; /* emerald-700 — hover / shade */
-  --brand-accent: #6ee7b7;         /* emerald-300 — light accent */
-  --brand-ink: #072a20;            /* primary text + footer */
-  --brand-muted: #4b6a5f;          /* muted text */
+  /* Ink — warm-leaning deep teal-charcoal, never a neutral grey */
+  --ro-ink: #16302e;
+  --ro-ink-soft: #4a5f5d; /* muted body copy */
+  --ro-ink-faint: #6f8482; /* decorative / large text only — not body copy */
 
-  /* Chrome */
-  --brand-bg: #f6fbf8;            /* page background */
-  --brand-surface: #ffffff;       /* cards */
-  --brand-soft: #edf7f1;          /* alt section */
-  --brand-hero-1: #e7f7ee;        /* hero gradient top */
-  --brand-hero-2: #d0efdd;        /* hero gradient bottom */
-  --brand-border: #d9ece3;
-  --brand-danger: #d64545;
+  /* Paper — warm sand, the surface everything sits on */
+  --ro-canvas: #faf7f1;
+  --ro-canvas-2: #f2ebe0;
+  --ro-canvas-3: #e7dcc9;
+  --ro-surface: #ffffff;
+  --ro-border: #e6dbc9;
 
-  /* Status pills */
-  --brand-live-bg: #d1fae5;
-  --brand-live-ink: #065f46;
-  --brand-soon-bg: #eef2f0;
-  --brand-soon-ink: #4b6a5f;
+  /* Brand — teal primary, amber accent, deep teal for dark bands */
+  --ro-teal: #10727f; /* primary — CTAs */
+  --ro-teal-deep: #0a5560; /* hover, links */
+  --ro-teal-soft: #cfe7ea; /* tints, pills */
+  --ro-amber: #e0952b; /* accent — sparing, never body text */
+  --ro-amber-soft: #f8e2ba;
+  --ro-deep: #0e2b2c; /* dark section bands */
+  --ro-deep-2: #0a2122;
 
-  /* Type & shape */
-  --brand-font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --brand-radius: 16px;
-  --brand-radius-pill: 999px;
-  --brand-shadow: 0 10px 26px rgba(7, 42, 32, 0.12);
+  /* Status pills — honest capability status. Never repurpose for decoration:
+     a reader trusts them only if they always mean the same thing. */
+  --ro-live-bg: #d3e8d2;
+  --ro-live-ink: #2f5d2a;
+  --ro-building-bg: var(--ro-amber-soft);
+  --ro-building-ink: #7a5210;
+  --ro-planned-bg: var(--ro-canvas-3);
+  --ro-planned-ink: var(--ro-ink-soft);
+
+  --ro-danger: #b3341f;
+
+  /* Type — Bitter (warm slab serif; steady, dependable) for display, Mulish
+     (soft, rounded sans) for body. Deliberately neither Newsreader/Nunito Sans
+     (sneat.app) nor Fraunces/Figtree (togethered). Both faces ship Cyrillic, so
+     the Russian pages need no secondary font and English pays nothing extra. */
+  --ro-font-display: 'Bitter Variable', 'Bitter', ui-serif, Georgia, serif;
+  --ro-font-body: 'Mulish Variable', 'Mulish', ui-sans-serif, system-ui,
+    -apple-system, 'Segoe UI', sans-serif;
+
+  /* Geometry — soft radii, nothing mechanical */
+  --ro-radius-sm: 10px;
+  --ro-radius: 18px;
+  --ro-radius-lg: 28px;
+  --ro-radius-pill: 999px;
+  --ro-shadow-sm: 0 2px 8px rgba(22, 48, 46, 0.07);
+  --ro-shadow: 0 14px 38px -12px rgba(22, 48, 46, 0.22);
+  --ro-shadow-lg: 0 30px 70px -22px rgba(22, 48, 46, 0.34);
+  --ro-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }

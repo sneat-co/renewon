@@ -1,0 +1,19 @@
+---
+/**
+ * A trust device, not decoration. It must always tell the truth about whether a
+ * visitor can actually use this thing today — see the STATUS note in
+ * data/features.ts before changing anything here.
+ *
+ * `label` is passed in (rather than looked up) so the pill can be localised; it
+ * falls back to the English STATUS_LABEL for any caller without the copy layer.
+ */
+import { STATUS_LABEL, type Status } from '../data/features';
+
+interface Props {
+  status: Status;
+  label?: string;
+}
+const { status, label } = Astro.props;
+---
+
+<span class={`pill pill-${status}`}>{label ?? STATUS_LABEL[status]}</span>

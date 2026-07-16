@@ -1,0 +1,84 @@
+---
+/**
+ * Header: wordmark · nav · language · CTA.
+ *
+ * The language switcher sits immediately BEFORE the CTA, not after it — the
+ * rightmost slot is the strongest in a header and belongs to "Open the app". It
+ * lives OUTSIDE <nav> deliberately: global.css hides `.site-header nav` below
+ * 940px and there's no mobile menu, so anything inside it is desktop-only, and
+ * a Russian speaker on a phone is exactly who needs the switcher.
+ */
+import { localeHref, type LangCode } from '../i18n/languages';
+import type { Copy } from '../i18n/copy';
+import LangSwitcher from './LangSwitcher.astro';
+
+interface Props {
+  locale: LangCode;
+  /** Locale-independent route, so the switcher stays on this page. */
+  route: string;
+  copy: Copy;
+}
+const { locale, route, copy } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="container bar">
+    <a href={localeHref(locale, '/')} class="brand" aria-label={copy.a11y.brandHome}>
+      Renew<span class="on">On</span>
+    </a>
+
+    <nav aria-label={copy.a11y.primaryNav}>
+      <ul>
+        {copy.nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <LangSwitcher locale={locale} route={route} label={copy.langLabel} />
+
+    {/* Both forms are in the DOM, swapped by media query. display:none removes
+        the hidden one from the a11y tree too, so only one is ever announced. */}
+    <a href="/login" class="btn btn-primary nav-cta">
+      <span class="nav-cta__full">{copy.site.navCta}</span>
+      <span class="nav-cta__short">{copy.site.navCtaShort}</span>
+    </a>
+  </div>
+</header>
+
+<style>
+  .nav-cta {
+    padding: 0.55rem 1.2rem;
+    font-size: 0.9rem;
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  /* nav carries margin-left:auto (global.css). Below 940px it's display:none, so
+     the switcher takes over the job of pushing the CTA to the right. */
+  @media (max-width: 940px) {
+    .site-header .bar > :global(.lang) {
+      margin-left: auto;
+    }
+  }
+
+  .nav-cta__short {
+    display: none;
+  }
+
+  /* Below 430px: brand + switcher + CTA with no slack. Tighten the gap and swap
+     the CTA to its short form — the long Russian CTA overflows otherwise. */
+  @media (max-width: 430px) {
+    .site-header .bar {
+      gap: 0.5rem;
+    }
+    .nav-cta {
+      padding: 0.5rem 0.8rem;
+      font-size: 0.82rem;
+    }
+    .nav-cta__full {
+      display: none;
+    }
+    .nav-cta__short {
+      display: inline;
+    }
+  }
+</style>

@@ -1,0 +1,233 @@
+---
+/**
+ * Header language dropdown. Ported from sneat.app (itself ported from
+ * specscore.md), restyled onto RenewOn's tokens. Two things carried over
+ * deliberately:
+ *
+ *  - Native-language labels, never flag emoji. Flags mark countries not
+ *    languages; Windows doesn't render them; screen readers mangle them. Full
+ *    rationale at the top of ../i18n/languages.ts.
+ *  - Every alternate is a real <a hreflang> in the DOM, always. Googlebot
+ *    discovers hreflang alternates from actual DOM links, so a JS-built menu is
+ *    invisible to it. CSS-hiding is fine; building the list in JS is not.
+ *
+ * Opens on hover AND focus-within, in CSS. The script only mirrors that into
+ * aria-expanded and wires Escape — so with JS off the menu still works.
+ */
+import { langs, localeHref, langByCode, type LangCode } from '../i18n/languages';
+
+interface Props {
+  locale: LangCode;
+  /** Locale-independent route, so switching keeps you on the same page. */
+  route: string;
+  /** Localised "Language" — the menu's accessible name. */
+  label: string;
+}
+const { locale, route, label } = Astro.props;
+const current = langByCode(locale);
+---
+
+<div class="lang">
+  <button
+    type="button"
+    class="lang-trigger"
+    aria-haspopup="true"
+    aria-expanded="false"
+    lang={current.tag}
+  >
+    <svg class="lang-globe" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">
+      <circle cx="8" cy="8" r="6.4" />
+      <ellipse cx="8" cy="8" rx="2.7" ry="6.4" />
+      <path d="M1.9 5.8h12.2M1.9 10.2h12.2" stroke-linecap="round" />
+    </svg>
+    {/* Native label where it fits; 2-letter badge where it doesn't. Never
+        neither — a lone globe says nothing about which language you're in. */}
+    <span class="lang-label">{current.label}</span>
+    <span class="lang-badge">{current.short}</span>
+    <svg class="lang-caret" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true">
+      <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <ul class="lang-menu" role="menu" aria-label={label}>
+    {
+      langs.map((l) => (
+        <li role="none">
+          <a
+            href={localeHref(l.code, route)}
+            hreflang={l.tag}
+            lang={l.tag}
+            role="menuitem"
+            class:list={['lang-item', l.code === locale && 'is-active']}
+            aria-current={l.code === locale ? 'true' : undefined}
+          >
+            {l.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .lang {
+    position: relative;
+    flex: 0 0 auto;
+  }
+
+  .lang-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 0.4rem 0.6rem;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition:
+      background 0.18s var(--ease),
+      border-color 0.18s var(--ease),
+      color 0.18s var(--ease);
+  }
+  .lang-trigger:hover {
+    background: var(--color-surface);
+    border-color: var(--color-accent);
+    color: var(--color-text);
+  }
+  .lang-trigger:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  .lang-globe {
+    color: var(--color-text-faint);
+    flex: 0 0 auto;
+  }
+  .lang-trigger:hover .lang-globe {
+    color: var(--color-accent);
+  }
+  .lang-caret {
+    color: var(--color-text-faint);
+    transition: transform 0.18s var(--ease);
+  }
+  .lang:hover .lang-caret,
+  .lang:focus-within .lang-caret {
+    transform: rotate(180deg);
+  }
+
+  .lang-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 9.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0.3rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition:
+      opacity 0.16s var(--ease),
+      transform 0.16s var(--ease),
+      visibility 0s linear 0.16s;
+    z-index: 60;
+  }
+  .lang:hover .lang-menu,
+  .lang:focus-within .lang-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition:
+      opacity 0.16s var(--ease),
+      transform 0.16s var(--ease),
+      visibility 0s linear 0s;
+  }
+
+  .lang-item {
+    display: block;
+    padding: 0.45rem 0.6rem;
+    border-radius: calc(var(--radius) - 2px);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    transition:
+      background 0.14s var(--ease),
+      color 0.14s var(--ease);
+  }
+  .lang-item:hover {
+    background: var(--color-bg-3);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .lang-item:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+  .lang-item.is-active {
+    color: var(--color-text);
+    background: var(--color-bg-3);
+  }
+
+  .lang-badge {
+    display: none;
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 620px) {
+    .lang-trigger {
+      padding: 0.4rem 0.5rem;
+      gap: 0.28rem;
+    }
+    .lang-label {
+      display: none;
+    }
+    .lang-badge {
+      display: inline;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lang-caret,
+    .lang-menu {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  /**
+   * Mirrors the CSS-driven open state into aria-expanded and adds Escape. The
+   * menu opens without any of this — that's the point of doing it in CSS.
+   */
+  document.querySelectorAll<HTMLElement>('.lang').forEach((root) => {
+    const trigger = root.querySelector<HTMLButtonElement>('.lang-trigger');
+    if (!trigger) return;
+    const sync = (open: boolean) =>
+      trigger.setAttribute('aria-expanded', String(open));
+
+    root.addEventListener('mouseenter', () => sync(true));
+    root.addEventListener('mouseleave', () => {
+      if (!root.contains(document.activeElement)) sync(false);
+    });
+    root.addEventListener('focusin', () => sync(true));
+    root.addEventListener('focusout', (e) => {
+      const next = e.relatedTarget as Node | null;
+      if (!next || !root.contains(next)) sync(false);
+    });
+    root.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      sync(false);
+      trigger.focus();
+      setTimeout(() => trigger.blur(), 0);
+    });
+  });
+</script>

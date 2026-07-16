@@ -1,0 +1,25 @@
+---
+/**
+ * The English 404. worker.js serves this (as /404.html) for reserved-path
+ * misses, so it 404s in the site's own clothes. There is deliberately no
+ * /en/404 — the default locale owns the root, and the worker falls back here.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GradientHero from '../components/GradientHero.astro';
+import { getCopy } from '../i18n/copy';
+import { localeHref } from '../i18n/languages';
+
+const copy = getCopy('en');
+const n = copy.notFound;
+---
+
+<BaseLayout locale="en" title={`${n.seoTitle} — RenewOn`} description={n.seoDescription} noindex>
+  <GradientHero compact>
+    <p class="eyebrow">{n.eyebrow}</p>
+    <h1>{n.title}</h1>
+    <p class="lede">{n.body}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href={localeHref('en', '/')}>{n.backHome}</a>
+    </div>
+  </GradientHero>
+</BaseLayout>

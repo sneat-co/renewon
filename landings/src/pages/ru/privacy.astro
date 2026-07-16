@@ -1,0 +1,15 @@
+---
+/**
+ * /ru/privacy/ — сделка простыми словами (Russian privacy page).
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Privacy from '../../components/Privacy.astro';
+import { getCopy } from '../../i18n/copy';
+
+const copy = getCopy('ru');
+const p = copy.privacyPage;
+---
+
+<BaseLayout locale="ru" title={`${p.seoTitle} — RenewOn`} description={p.seoDescription}>
+  <Privacy locale="ru" copy={copy} />
+</BaseLayout>

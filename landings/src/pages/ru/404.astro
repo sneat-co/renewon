@@ -1,0 +1,25 @@
+---
+/**
+ * The Russian 404. worker.js serves this (as /ru/404.html) for reserved-path
+ * misses under /ru/*, so a /ru/nope 404s in Russian rather than falling back to
+ * the English root 404.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GradientHero from '../../components/GradientHero.astro';
+import { getCopy } from '../../i18n/copy';
+import { localeHref } from '../../i18n/languages';
+
+const copy = getCopy('ru');
+const n = copy.notFound;
+---
+
+<BaseLayout locale="ru" title={`${n.seoTitle} — RenewOn`} description={n.seoDescription} noindex>
+  <GradientHero compact>
+    <p class="eyebrow">{n.eyebrow}</p>
+    <h1>{n.title}</h1>
+    <p class="lede">{n.body}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href={localeHref('ru', '/')}>{n.backHome}</a>
+    </div>
+  </GradientHero>
+</BaseLayout>

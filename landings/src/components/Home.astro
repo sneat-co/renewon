@@ -1,0 +1,290 @@
+---
+/**
+ * The RenewOn homepage, for any locale.
+ *
+ * Design approach: backstage marketing/sneat-app-website-vision.md, adapted to
+ * a single product. The beats (the origin-story beat is dropped — that's
+ * super-app-specific):
+ *   hero → the chaos → an ordinary week → scenes → how it fits your Sneat space
+ *   → trust + honest status → privacy → what stops happening → CTA
+ *
+ * The rule that keeps getting re-learned: every section must produce relief,
+ * recognition or trust. A section that only produces comprehension — "now I
+ * understand the feature" — has failed.
+ *
+ * Structure lives here; words live in src/i18n/copy/<locale>.ts. Nothing a
+ * reader sees is typed into this file.
+ */
+import { Image } from 'astro:assets';
+
+import PhotoHero from './PhotoHero.astro';
+import CtaBand from './CtaBand.astro';
+import StatusPill from './StatusPill.astro';
+
+import { day } from '../data/day';
+import { liveFeatures, comingFeatures } from '../data/features';
+import { connections } from '../data/connections';
+import { localeHref, type LangCode } from '../i18n/languages';
+import { getCopy } from '../i18n/copy';
+
+import heroPhoto from '../assets/photos/home-hero.jpg';
+import chaosPhoto from '../assets/photos/home-chaos.jpg';
+import carPhoto from '../assets/photos/scene-car.jpg';
+import passportPhoto from '../assets/photos/scene-passport.jpg';
+import subscriptionPhoto from '../assets/photos/scene-subscription.jpg';
+
+interface Props {
+  locale: LangCode;
+}
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+
+// Scene photos, in the same order as copy.scenes.items (car, passport, sub).
+const scenePhotos = [carPhoto, passportPhoto, subscriptionPhoto];
+---
+
+{/* ── 1. Hero — the emotional promise ───────────────────────────────── */}
+<PhotoHero photo={{ src: heroPhoto, alt: copy.photos.hero }}>
+  <p class="tagline">{copy.site.tagline}</p>
+  <h1>{copy.site.headline}</h1>
+  <p class="lede">{copy.site.description}</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="/login">{copy.site.cta}</a>
+    <a class="btn btn-ghost" href="#scenes">{copy.site.ctaSecondary}</a>
+  </div>
+  <p class="hero-micro">{copy.site.heroMicro}</p>
+</PhotoHero>
+
+{/* ── 2. The chaos — recognition, no product yet ────────────────────── */}
+<section class="section">
+  <div class="container">
+    <div class="chaos">
+      <div>
+        <p class="eyebrow">{copy.chaos.eyebrow}</p>
+        <h2>{copy.chaos.title}</h2>
+        {copy.chaos.paras.map((p) => <p set:html={p} />)}
+      </div>
+      <Image
+        class="chaos-photo"
+        src={chaosPhoto}
+        alt={copy.photos.chaos}
+        widths={[480, 900]}
+        sizes="(min-width: 900px) 46vw, 100vw"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</section>
+
+{/* ── 3. An ordinary week — the compounding argument, as time passing ── */}
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-head center">
+      <p class="eyebrow">{copy.day.eyebrow}</p>
+      <h2>{copy.day.title}</h2>
+      <p>{copy.day.lead}</p>
+    </div>
+
+    <ol class="day">
+      {
+        day.map((beat) => {
+          const f = copy.features[beat.credit];
+          return (
+            <li class="day-beat">
+              <span class="day-time" aria-hidden="true">{beat.emoji}</span>
+              <div>
+                <p class="day-what">{copy.day.beats[beat.credit].what}</p>
+                <p class="day-credit">
+                  {copy.day.creditPrefix} <strong>{f.name}</strong>
+                </p>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ol>
+
+    <p class="day-closing">{copy.day.closing}</p>
+
+    {/* The correction, immediately after the payoff — never before it. */}
+    <p class="day-honest">
+      {copy.day.honest}{' '}
+      <a href={`${localeHref(locale, '/')}#status`}>{copy.day.honestLink}</a>
+    </p>
+  </div>
+</section>
+
+{/* ── 4. Scenes — without → with ────────────────────────────────────── */}
+<section class="section" id="scenes">
+  <div class="container">
+    <div class="section-head center">
+      <p class="eyebrow">{copy.scenes.eyebrow}</p>
+      <h2>{copy.scenes.title}</h2>
+      <p>{copy.scenes.lead}</p>
+    </div>
+
+    <div class="scenes">
+      {
+        copy.scenes.items.map((s, i) => (
+          <article class="scene">
+            <div class="scene-head">
+              <div>
+                <span class="scene-emoji" aria-hidden="true">{s.emoji}</span>
+                <h3>{s.title}</h3>
+                <p class="scene-set">{s.scene}</p>
+              </div>
+              <Image
+                class="scene-photo"
+                src={scenePhotos[i]}
+                alt={s.alt}
+                widths={[320, 640]}
+                sizes="(min-width: 900px) 30vw, 100vw"
+                loading="lazy"
+              />
+            </div>
+            <div class="ba">
+              <div class="ba-side ba-without">
+                <p class="ba-label">{copy.scenes.todayLabel}</p>
+                <p>{s.without}</p>
+              </div>
+              <div class="ba-side ba-with">
+                <p class="ba-label">{copy.scenes.withLabel}</p>
+                <p>{s.with}</p>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+{/* ── 5. How it fits your Sneat space — the connections ──────────────── */}
+<section class="section section-tint" id="connections">
+  <div class="container">
+    <div class="section-head center">
+      <p class="eyebrow">{copy.connections.eyebrow}</p>
+      <h2>{copy.connections.title}</h2>
+      <p>{copy.connections.lead}</p>
+    </div>
+
+    <ul class="connections">
+      {
+        connections.map((c) => (
+          <li class="connection">
+            <span class="connection-emoji" aria-hidden="true">{c.emoji}</span>
+            <div>
+              <p class="connection-name">
+                {c.name}
+                <StatusPill status={c.status} label={copy.statusLabel[c.status]} />
+              </p>
+              <p class="connection-because">{copy.connections.because[c.id]}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="connections-note">{copy.connections.note}</p>
+  </div>
+</section>
+
+{/* ── 6. Trust + honest status ──────────────────────────────────────── */}
+<section class="section" id="status">
+  <div class="container container-narrow">
+    <div class="status-box">
+      <p class="eyebrow">{copy.status.eyebrow}</p>
+      <h2>{copy.status.title}</h2>
+      <p set:html={copy.status.leadHtml} />
+
+      <div class="status-lists">
+        <div class="status-list">
+          <h3>{copy.status.liveHeading}</h3>
+          <ul>
+            {liveFeatures.map((f) => (
+              <li>{f.emoji} {copy.features[f.id].name}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="status-list">
+          <h3>{copy.status.comingHeading}</h3>
+          <ul>
+            {comingFeatures.map((f) => (
+              <li>{f.emoji} {copy.features[f.id].name}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <p class="status-foot">{copy.status.foot}</p>
+    </div>
+  </div>
+</section>
+
+{/* ── 7. Privacy — the business-model argument, not a promise ────────── */}
+<section class="section section-tint" id="privacy">
+  <div class="container container-narrow">
+    <div class="section-head">
+      <p class="eyebrow">{copy.privacy.eyebrow}</p>
+      <h2>{copy.privacy.title}</h2>
+      <p set:html={copy.privacy.leadHtml} />
+    </div>
+
+    <div class="deals">
+      <div class="deal-card usual">
+        <h3>{copy.privacy.usual.heading}</h3>
+        <p class="deal-line">{copy.privacy.usual.line}</p>
+        <p>{copy.privacy.usual.body}</p>
+      </div>
+      <div class="deal-card ours">
+        <h3>{copy.privacy.ours.heading}</h3>
+        <p class="deal-line">{copy.privacy.ours.line}</p>
+        <p>{copy.privacy.ours.body}</p>
+      </div>
+    </div>
+
+    <p class="incentive" set:html={copy.privacy.incentiveHtml} />
+
+    <div class="trust-grid">
+      {
+        copy.privacy.tiles.map((t) => (
+          <div class="trust-tile">
+            <h3>{t.heading}</h3>
+            <p>{t.body}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="privacy-cta">
+      <a class="btn btn-ghost" href={localeHref(locale, '/privacy/')}>{copy.privacy.cta}</a>
+    </p>
+  </div>
+</section>
+
+{/* ── 8. What stops happening — the payoff, as disappearance ─────────── */}
+<section class="section">
+  <div class="container container-narrow">
+    <div class="section-head center">
+      <p class="eyebrow">{copy.payoff.eyebrow}</p>
+      <h2>{copy.payoff.title}</h2>
+      <p>{copy.payoff.lead}</p>
+    </div>
+
+    <ul class="payoff">
+      {
+        copy.payoff.items.map((i) => (
+          <li>
+            <span aria-hidden="true">{i.emoji}</span>
+            <span>
+              <span class="strike">{i.strike}</span> {i.rest}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+{/* ── 9. CTA ────────────────────────────────────────────────────────── */}
+<CtaBand copy={copy} />

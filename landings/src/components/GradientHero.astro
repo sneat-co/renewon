@@ -1,0 +1,22 @@
+---
+/**
+ * Photo-free warm hero. RenewOn has no photography of its own, and the trust
+ * gradient forbids stock imagery pretending to be someone's real life — so the
+ * hero is a warm teal gradient with a faint concentric-arc motif (renewal,
+ * without a literal loop icon) rather than a scrimmed photograph.
+ *
+ * Swap for a photo hero (see sneat.app's PhotoHero.astro) once real photography
+ * exists. The slotted content and page-hero variant stay the same.
+ */
+interface Props {
+  /** Smaller hero for interior pages. */
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<section class={`gradient-hero${compact ? ' page-hero' : ''}`}>
+  <div class="container">
+    <slot />
+  </div>
+</section>

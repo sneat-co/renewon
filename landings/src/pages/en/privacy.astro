@@ -1,70 +1,17 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
+/**
+ * /en/privacy/ — the deal, in plain words. English keeps its locale prefix here
+ * (only the English HOME folds to the bare root); the prefix is what separates
+ * landing space from the root-mounted app.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Privacy from '../../components/Privacy.astro';
+import { getCopy } from '../../i18n/copy';
+
+const copy = getCopy('en');
+const p = copy.privacyPage;
 ---
 
-<BaseLayout
-  title="Privacy — RenewOn"
-  description="How RenewOn handles your information: privacy-first, you own your data."
->
-  <section class="section">
-    <div class="container prose">
-      <p class="eyebrow">Privacy</p>
-      <h1>Your graph. Your control.</h1>
-      <p>
-        RenewOn helps you build a private graph of your renewals, providers,
-        documents and important dates. This page explains, in plain language,
-        how we handle your information.
-      </p>
-
-      <h2>You own your data</h2>
-      <p>
-        Your renewals form a private graph for <em>you</em> — not a profile to
-        sell. You can review, update, export and delete it at any time, and it
-        is never sold to anyone.
-      </p>
-
-      <h2>Discovery is opt-in and reversible</h2>
-      <p>
-        If you connect an email account, RenewOn scans it to <em>discover</em>
-        renewals, invoices, subscriptions and expiry dates — and shows you what
-        it found. Nothing is saved to your graph until you approve it, and
-        ongoing monitoring asks before saving important changes. You can
-        disconnect at any time.
-      </p>
-
-      <h2>Our business model</h2>
-      <p>
-        We make money from useful software and automation — not from selling
-        your data or advertising against it. That keeps our incentives aligned
-        with yours: helping you stay on top of what matters.
-      </p>
-
-      <h2>This is an early page</h2>
-      <p>
-        This product is in active development. This page will grow into a full
-        privacy policy as it launches. Questions in the meantime? Reach us via
-        the <a href="https://sneat.co" target="_blank" rel="noopener">Sneat platform</a>.
-      </p>
-
-      <p class="back"><a href="/">← Back to home</a></p>
-    </div>
-  </section>
+<BaseLayout locale="en" title={`${p.seoTitle} — RenewOn`} description={p.seoDescription}>
+  <Privacy locale="en" copy={copy} />
 </BaseLayout>
-
-<style>
-  .prose {
-    max-width: 720px;
-  }
-  .prose h1 {
-    font-size: clamp(1.9rem, 5vw, 2.6rem);
-    margin-bottom: var(--space-3);
-  }
-  .prose h2 {
-    font-size: 1.25rem;
-    margin-top: var(--space-4);
-  }
-  .back {
-    margin-top: var(--space-4);
-    font-weight: 600;
-  }
-</style>

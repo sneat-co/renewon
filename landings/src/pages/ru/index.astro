@@ -1,0 +1,31 @@
+---
+/**
+ * RenewOn homepage, Russian — /ru/. Same layout as the English root; only the
+ * locale differs. The words are in ../../i18n/copy/ru.ts.
+ *
+ * ⚠️ `ru` must also be in worker.js's RESERVED_LOCALES, or this page falls
+ * through the edge router to the app shell and answers 200 with the wrong body.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Home from '../../components/Home.astro';
+import { SITE } from '../../config';
+import { getCopy } from '../../i18n/copy';
+
+const copy = getCopy('ru');
+
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: SITE.name,
+  applicationCategory: 'LifestyleApplication',
+  operatingSystem: 'Web',
+  url: `${SITE.url}/ru/`,
+  description: copy.site.description,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  inLanguage: 'ru',
+};
+---
+
+<BaseLayout locale="ru" jsonld={jsonld}>
+  <Home locale="ru" />
+</BaseLayout>

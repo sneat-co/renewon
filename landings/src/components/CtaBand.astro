@@ -1,0 +1,35 @@
+---
+/**
+ * Closing CTA band — a warm "relief" photo under a dark-teal scrim (the scrim
+ * lives in global.css `.cta-band`; the gradient there stays as a fallback
+ * behind the image). The button always comes from copy.
+ */
+import { Image } from 'astro:assets';
+import type { Copy } from '../i18n/copy';
+import ctaPhoto from '../assets/photos/home-cta.jpg';
+
+interface Props {
+  copy: Copy;
+  heading?: string;
+  text?: string;
+}
+const { copy, heading = copy.ctaBand.heading, text = copy.ctaBand.text } =
+  Astro.props;
+---
+
+<section class="cta-band">
+  <Image
+    class="bg"
+    src={ctaPhoto}
+    alt=""
+    widths={[640, 1024, 1600]}
+    sizes="100vw"
+    loading="lazy"
+  />
+  <div class="container">
+    <h2>{heading}</h2>
+    <p>{text}</p>
+    <a class="btn btn-primary" href="/login">{copy.site.cta}</a>
+    <p class="cta-note">🆓 {copy.site.ctaNote}</p>
+  </div>
+</section>
