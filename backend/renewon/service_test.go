@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/dal-go/dalgo/adapters/dalgo2memory"
+	"github.com/sneat-co/sneat-go-core/sneatcoretesting"
 	"github.com/sneat-co/renewon/backend/renewon/dto4renewon"
 )
 
@@ -26,7 +26,7 @@ type stubIdentity struct {
 func (s stubIdentity) UserID(context.Context, string) (string, bool) { return s.userID, s.ok }
 
 func newSvc(member bool) (*Service, RenewalStore) {
-	store := NewDalgoStore(dalgo2memory.NewDB())
+	store := NewDalgoStore(sneatcoretesting.NewMemoryDB())
 	return NewService(store, stubAccess{member: member}), store
 }
 
