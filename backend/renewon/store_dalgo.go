@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"github.com/dal-go/dalgo/dal"
+	"github.com/dal-go/record"
 	"github.com/sneat-co/renewon/backend/renewon/const4renewon"
 	"github.com/sneat-co/renewon/backend/renewon/dto4renewon"
 )
@@ -18,10 +19,10 @@ const (
 // renewalKey builds the dalgo key for
 // spaces/{spaceID}/ext/renewon/renewals/{renewalID} — the canonical location
 // shared with the frontend's Firestore reads.
-func renewalKey(spaceID, id string) *dal.Key {
-	space := dal.NewKeyWithID(spacesCollection, spaceID)
-	ext := dal.NewKeyWithParentAndID(space, extCollection, const4renewon.ModuleID)
-	return dal.NewKeyWithParentAndID(ext, renewalsCollection, id)
+func renewalKey(spaceID, id string) *record.Key {
+	space := record.NewKeyWithID(spacesCollection, spaceID)
+	ext := record.NewKeyWithParentAndID(space, extCollection, const4renewon.ModuleID)
+	return record.NewKeyWithParentAndID(ext, renewalsCollection, id)
 }
 
 type dalgoStore struct{ db dal.DB }
@@ -33,7 +34,7 @@ func NewDalgoStore(db dal.DB) RenewalStore { return &dalgoStore{db: db} }
 func (s *dalgoStore) CreateRenewal(ctx context.Context, r Renewal) error {
 	dbo := r.Dbo
 	return s.db.RunReadwriteTransaction(ctx, func(ctx context.Context, tx dal.ReadwriteTransaction) error {
-		rec := dal.NewRecordWithData(renewalKey(r.SpaceID, r.ID), &dbo)
+		rec := record.NewRecordWithData(renewalKey(r.SpaceID, r.ID), &dbo)
 		rec.SetError(nil) // mark data valid for write (dalgo2firestore reads record.Data())
 		if err := tx.Set(ctx, rec); err != nil {
 			return fmt.Errorf("failed to create renewal: %w", err)
@@ -45,9 +46,9 @@ func (s *dalgoStore) CreateRenewal(ctx context.Context, r Renewal) error {
 func (s *dalgoStore) GetRenewal(ctx context.Context, spaceID, id string) (Renewal, error) {
 	var dbo dto4renewon.RenewalDbo
 	err := s.db.RunReadonlyTransaction(ctx, func(ctx context.Context, tx dal.ReadTransaction) error {
-		rec := dal.NewRecordWithData(renewalKey(spaceID, id), &dbo)
+		rec := record.NewRecordWithData(renewalKey(spaceID, id), &dbo)
 		if err := tx.Get(ctx, rec); err != nil {
-			if dal.IsNotFound(err) {
+			if record.IsNotFound(err) {
 				return ErrRenewalNotFound
 			}
 			return fmt.Errorf("failed to read renewal: %w", err)
