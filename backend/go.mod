@@ -5,7 +5,7 @@ go 1.26
 require (
 	github.com/dal-go/dalgo v0.63.2
 	github.com/dal-go/record v0.1.0
-	github.com/sneat-co/sneat-go-core v0.60.4
+	github.com/sneat-co/sneat-go-core v0.60.5
 	github.com/strongo/strongoapp v0.31.48
 )
 
