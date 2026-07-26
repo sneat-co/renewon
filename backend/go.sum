@@ -18,6 +18,8 @@ github.com/sneat-co/sneat-go-core v0.60.4 h1:td5D1oFefxVbA5UVU68+fEQSBZ3C39jieec
 github.com/sneat-co/sneat-go-core v0.60.4/go.mod h1:iiU41fDzW+E51mhQKp1hH6lvw6eLWZC0Nve9SbmbEJo=
 github.com/sneat-co/sneat-go-core v0.60.5 h1:ukhbA8R6q2LpIH+pEr2iXtwobdXYE+QvOdOdKCrGOmI=
 github.com/sneat-co/sneat-go-core v0.60.5/go.mod h1:T6uLbHF5M40M/xoKnIsOHyksYFLAQOdWU65ZEJs9UOY=
+github.com/sneat-co/sneat-go-core v0.60.6 h1:PgGjj/XJCNKSQ8HyfSQmspIF+ZcfEOPLqFuMF5i4l4Y=
+github.com/sneat-co/sneat-go-core v0.60.6/go.mod h1:3+J9yzMhqYEmfovt35ycan18BqwqPod5PtciLGAKuNw=
 github.com/stretchr/testify v1.11.1 h1:7s2iGBzp5EwR7/aIZr8ao5+dra3wiQyKjjFuvgVKu7U=
 github.com/stretchr/testify v1.11.1/go.mod h1:wZwfW3scLgRK+23gO65QZefKpKQRnfz6sD981Nm4B6U=
 github.com/strongo/analytics v0.2.5 h1:wNobPTa5C9hQUembtVYEXHIGGBWO29H0iUhTicR9CEo=
