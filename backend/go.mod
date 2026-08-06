@@ -3,15 +3,15 @@ module github.com/sneat-co/renewon/backend
 go 1.26
 
 require (
-	github.com/dal-go/dalgo v0.64.4
+	github.com/dal-go/dalgo v0.64.5
 	github.com/dal-go/record v0.1.2
-	github.com/sneat-co/sneat-go-core v0.62.0
+	github.com/sneat-co/sneat-go-core v0.62.2
 	github.com/strongo/strongoapp v0.31.50
 )
 
 require (
 	github.com/RoaringBitmap/roaring/v2 v2.24.0 // indirect
-	github.com/bits-and-blooms/bitset v1.24.4 // indirect
+	github.com/bits-and-blooms/bitset v1.24.6 // indirect
 	github.com/mschoch/smat v0.2.0 // indirect
 	github.com/strongo/analytics v0.2.5 // indirect
 	github.com/strongo/delaying v0.2.3 // indirect
