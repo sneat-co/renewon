@@ -50,6 +50,11 @@ overrides:
   # newest patch, which the CI minimum-release-age policy can reject. Track
   # @angular/build's pinned version instead ($-ref, self-maintaining).
   '@angular-devkit/core': '$@angular/build'
+  # @angular/fire@20 pulls its optional ng-add schematic (@schematics/angular
+  # -> @angular-devkit/schematics) at 20.3.32, a sub-22 @angular-devkit
+  # package the founder's Angular-22 floor forbids. Pin to the same 22.1.x
+  # toolchain minor as @angular/build/@angular-devkit/core above.
+  '@angular-devkit/schematics': 22.1.5
   # eslint family: hold at the last release old enough to pass the CI
   # minimum-release-age policy (Renovate merged newer patches too early, before
   # the shared 3-day gate landed). Droppable once the lockfile ages past them.
