@@ -60,7 +60,7 @@ overrides:
   # the shared 3-day gate landed). Droppable once the lockfile ages past them.
   '@eslint/eslintrc': 3.3.6
   '@eslint/js': 10.0.1
-  eslint: 10.8.1
+  eslint: 10.9.1
 allowBuilds:
   '@firebase/util': true
   '@parcel/watcher': true
