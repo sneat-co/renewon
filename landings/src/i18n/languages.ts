@@ -91,7 +91,7 @@ export function routeFromPath(path: string): string {
  * root-mounted app, and the `/{locale}/*` subtree is what separates landing
  * space from application space.
  */
-export function localeHref(code: LangCode, route: string = '/'): string {
+export function localeHref(code: LangCode, route = '/'): string {
   const r = route.startsWith('/') ? route : `/${route}`;
   if (code === DEFAULT_LOCALE && r === '/') return '/';
   return `/${code}${r === '/' ? '/' : r}`;
