@@ -1,5 +1,5 @@
 import { Injectable, inject, Injector } from '@angular/core';
-import { Firestore as AngularFirestore } from '@angular/fire/firestore';
+import { Firestore } from 'firebase/firestore';
 import { SneatApiService } from '@sneat/api';
 import { ModuleSpaceItemService } from '@sneat/space-services';
 import { Observable } from 'rxjs';
@@ -18,7 +18,7 @@ export class RenewalService extends ModuleSpaceItemService<
   IRenewalDbo
 > {
   constructor() {
-    const afs = inject(AngularFirestore);
+    const afs = inject(Firestore);
     const sneatApiService = inject(SneatApiService);
     const injector = inject(Injector);
     super(injector, 'renewon', 'renewals', afs, sneatApiService);
