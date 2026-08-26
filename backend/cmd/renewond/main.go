@@ -26,7 +26,13 @@ type devAccess struct{}
 func (devAccess) IsMember(context.Context, string, string) (bool, error) { return true, nil }
 
 func main() {
-	store := renewon.NewDalgoStore(dalgo2memory.NewDB())
+	// dalgo2memory.New(FirestoreProfile()) rather than
+	// sneatcoretesting.NewInMemoryTestDB(): sneatcoretesting is test-only
+	// infrastructure and must not be imported by this dev/E2E server binary's
+	// production dependency graph. FirestoreProfile still names the real
+	// backend this in-memory store stands in for, matching the fleet's other
+	// call sites.
+	store := renewon.NewDalgoStore(dalgo2memory.New(dalgo2memory.FirestoreProfile()))
 	svc := renewon.NewService(store, devAccess{})
 	handler := renewon.NewHandler(svc, devIdentity{})
 
