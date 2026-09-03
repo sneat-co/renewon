@@ -16,7 +16,7 @@
     "@sneat/auth-core": "^0.27.2",
     "@sneat/auth-models": "^0.27.2",
     "@sneat/auth-ui": "^0.27.2",
-    "@sneat/extension-contactus-ui": "0.14.9",
+    "@sneat/extension-contactus-ui": "0.14.10",
     "@sneat/api": "^0.27.2",
     "@sneat/core": "^0.27.2",
     "@sneat/dto": "^0.27.2",
