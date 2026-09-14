@@ -43,6 +43,6 @@ export const SITE = {
   companyUrl: 'https://sneat.co/',
   /** The ecosystem — the other products, not the company page. */
   productsUrl: 'https://sneat.co/products/',
-  /** TODO(copy): real GA4 id. Inert until replaced (BaseLayout gates on it). */
-  gaId: 'G-XXXXXXXXXX',
+  /** GA4 id for renewon.app — property 554086033 in the Sneat account. */
+  gaId: 'G-9N7Q66KHK4',
 } as const;
