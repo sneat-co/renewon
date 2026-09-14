@@ -69,7 +69,7 @@ const alternates = langs.map((l) => ({
 }));
 const xDefault = new URL(localeHref(DEFAULT_LOCALE, route), Astro.site).toString();
 
-// TODO(copy): set a real GA4 id in config.ts. Inert until then.
+// Inert until a real GA4 id is set in config.ts.
 const gaEnabled = SITE.gaId !== 'G-XXXXXXXXXX';
 ---
 
