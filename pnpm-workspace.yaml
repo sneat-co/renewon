@@ -39,25 +39,13 @@ overrides:
   '@sneat/space-services': 0.27.8
   '@sneat/ui': 0.27.8
   '@sneat/wizard': 0.27.8
-  # @angular/fire removed at 0.27 per sneat-libs migration; comment below
-  # preserved for historical context.
-  # Legacy: @angular/fire@20 dragged in @angular/platform-browser-dynamic@20 ->
-  # @angular/compiler@20, creating a SECOND @angular/core variant. Pinning
-  # @angular/compiler to 22.1.3 prevented tsc TS2345 and `nx build` breakage.
   '@angular/compiler': 22.1.3
-  # @angular-devkit/core is pulled transitively at ^21.2.x and resolves to the
-  # newest patch, which the CI minimum-release-age policy can reject. Track
-  # @angular/build's pinned version instead ($-ref, self-maintaining).
   '@angular-devkit/core': '$@angular/build'
-  # Legacy: @angular/fire@20 pulled @schematics/angular -> @angular-devkit/schematics
-  # at 20.3.32. Kept at 22.1.5 for compatibility; no longer needed post-0.27.
   '@angular-devkit/schematics': 22.1.5
-  # eslint family: hold at the last release old enough to pass the CI
-  # minimum-release-age policy (Renovate merged newer patches too early, before
-  # the shared 3-day gate landed). Droppable once the lockfile ages past them.
   '@eslint/eslintrc': 3.3.6
   '@eslint/js': 10.0.1
   eslint: 10.9.1
+  js-yaml: ">=4.3.2"
 allowBuilds:
   '@firebase/util': true
   '@parcel/watcher': true
