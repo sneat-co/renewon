@@ -3,8 +3,7 @@
  * RenewOn homepage, Russian — /ru/. Same layout as the English root; only the
  * locale differs. The words are in ../../i18n/copy/ru.ts.
  *
- * ⚠️ `ru` must also be in worker.js's RESERVED_LOCALES, or this page falls
- * through the edge router to the app shell and answers 200 with the wrong body.
+ * The page is served as the file /ru/index.html; no router list needs `ru`.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Home from '../../components/Home.astro';
