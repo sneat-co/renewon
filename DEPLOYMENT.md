@@ -2,8 +2,9 @@
 
 RenewOn's public front door is the static **Astro landing** in [`landings/`](landings/),
 deployed to **Cloudflare** (Workers static assets) at the apex `renewon.app`. The
-signed-in Angular app is mounted at the root of the same origin and split by
-`landings/worker.js`. This file is the quick, RenewOn-specific runbook; the full
+signed-in Angular app is mounted at the root of the same origin; the split is
+assets-only (no Worker script): `landings/public/_redirects` + the SPA fallback in
+`landings/wrangler.jsonc`. This file is the quick, RenewOn-specific runbook; the full
 routing/permission reference is [`docs/HOSTING.md`](docs/HOSTING.md).
 
 ## Deploy = the GitHub Action (the one way)
@@ -86,7 +87,7 @@ it does not gate deployment (see the note above and `sneat-ext-template` PR #5).
      `wrangler login` OAuth token cannot create custom domains).
 
    Apex-only is intentional — no `www` custom domain. If `www → apex` is wanted,
-   add a zone **Redirect Rule** (not a second custom domain, not Worker code);
+   add a zone **Redirect Rule** (not a second custom domain, not routing code);
    steps in [`docs/HOSTING.md`](docs/HOSTING.md).
 
 ## Deploy

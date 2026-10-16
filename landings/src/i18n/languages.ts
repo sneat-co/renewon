@@ -5,12 +5,10 @@
  * og:locale, hreflang alternates) and every page that builds a cross-locale
  * URL. Add a locale here once and those surfaces follow.
  *
- * ⚠️ Adding a locale here is NOT enough to make it reachable. `worker.js` keeps
- * its own RESERVED_LOCALES list, and any locale missing from it falls through
- * the edge router to the root-mounted Angular SPA — so a brand-new `/xx/` would
- * answer 200 with the app shell rather than 404, which is why this failure
- * hides so well. The two lists must be kept in sync BY HAND: worker.js is
- * deliberately dependency-free and cannot import this file.
+ * Reachability: the Cloudflare deploy is assets-only (no Worker script). A built
+ * `/{locale}/` page is served as a file and any path without a file falls back
+ * to the root-mounted Angular SPA shell (200). So no router list needs updating,
+ * but a locale whose pages are missing answers 200 with the app shell, not 404.
  *
  * Why native-language labels, not flag emoji (ported from sneat.app):
  *  1. Flags mark countries, not languages. Russian is spoken far beyond Russia;
@@ -67,7 +65,7 @@ const LOCALE_PREFIX = new RegExp(
  *
  * Only an exact locale segment counts. `/my` is the app's dashboard and is also
  * two letters, so "any short first segment = locale" would swallow app routes.
- * Same reasoning as worker.js's explicit RESERVED_LOCALES list.
+ * Same reasoning as keeping the landing's locale folders explicit.
  */
 export function localeFromPath(path: string): LangCode {
   return (path.match(LOCALE_PREFIX)?.[1] as LangCode) ?? DEFAULT_LOCALE;
@@ -85,7 +83,7 @@ export function routeFromPath(path: string): string {
  * Build the URL for a route in a given locale.
  *
  * The one asymmetry: the English *home* is the bare root `/`, not `/en/` — the
- * canonical front door, and `/en/` 301s to it (worker.js). Every other page,
+ * canonical front door, and `/en/` 301s to it (public/_redirects). Every other page,
  * English included, carries its locale prefix (`/en/privacy/`, `/ru/privacy/`).
  * That prefix is load-bearing: this landing shares one origin with the
  * root-mounted app, and the `/{locale}/*` subtree is what separates landing

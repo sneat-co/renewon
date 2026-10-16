@@ -1,8 +1,10 @@
 ---
 /**
- * The English 404. worker.js serves this (as /404.html) for reserved-path
- * misses, so it 404s in the site's own clothes. There is deliberately no
- * /en/404 — the default locale owns the root, and the worker falls back here.
+ * The English 404, built as /404.html. NOTE: the assets-only deploy uses
+ * not_found_handling "single-page-application", so a miss gets the app shell and
+ * Cloudflare never serves this page for one; it is only reachable directly.
+ * Kept so a future 404 policy has its pages ready. There is deliberately no
+ * /en/404 — the default locale owns the root.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GradientHero from '../components/GradientHero.astro';

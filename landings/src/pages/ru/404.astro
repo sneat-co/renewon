@@ -1,8 +1,8 @@
 ---
 /**
- * The Russian 404. worker.js serves this (as /ru/404.html) for reserved-path
- * misses under /ru/*, so a /ru/nope 404s in Russian rather than falling back to
- * the English root 404.
+ * The Russian 404, built as /ru/404.html. NOTE: with the assets-only deploy
+ * (not_found_handling "single-page-application") a miss gets the app shell, so
+ * this page is only reachable directly. Kept for a future 404 policy.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GradientHero from '../../components/GradientHero.astro';
