@@ -25,7 +25,11 @@ type devAccess struct{}
 
 func (devAccess) IsMember(context.Context, string, string) (bool, error) { return true, nil }
 
-func main() {
+var startServer = func(addr string, handler http.Handler) error {
+	return http.ListenAndServe(addr, handler)
+}
+
+func newServer() (*http.ServeMux, string) {
 	// dalgo2memory.New(FirestoreProfile()) rather than
 	// sneatcoretesting.NewInMemoryTestDB(): sneatcoretesting is test-only
 	// infrastructure and must not be imported by this dev/E2E server binary's
@@ -43,8 +47,21 @@ func main() {
 	})
 
 	addr := ":" + envOr("PORT", "8080")
+	return mux, addr
+}
+
+func run() error {
+	mux, addr := newServer()
 	log.Printf("renewond listening on %s (store=memory, DEV identity)", addr)
-	log.Fatal(http.ListenAndServe(addr, mux))
+	return startServer(addr, mux)
+}
+
+var logFatal = log.Fatal
+
+func main() {
+	if err := run(); err != nil {
+		logFatal(err)
+	}
 }
 
 func envOr(key, def string) string {
