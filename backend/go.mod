@@ -5,21 +5,21 @@ go 1.26.0
 toolchain go1.27.1
 
 require (
-	github.com/dal-go/dalgo v0.79.2
-	github.com/dal-go/record v0.1.3
-	github.com/sneat-co/sneat-go-core v0.67.6
-	github.com/strongo/strongoapp v0.31.57
+	github.com/dal-go/dalgo v0.95.1
+	github.com/dal-go/record v0.1.5
+	github.com/sneat-co/sneat-go-core v0.71.11
+	github.com/strongo/strongoapp v0.31.71
 )
 
 require (
-	github.com/RoaringBitmap/roaring/v2 v2.26.0 // indirect
+	github.com/RoaringBitmap/roaring/v2 v2.29.0 // indirect
 	github.com/bits-and-blooms/bitset v1.24.6 // indirect
 	github.com/mschoch/smat v0.2.0 // indirect
-	github.com/strongo/analytics v0.2.8 // indirect
-	github.com/strongo/delaying v0.2.6 // indirect
-	github.com/strongo/logus v0.4.3 // indirect
-	github.com/strongo/random v0.0.1 // indirect
-	github.com/strongo/slice v0.3.10 // indirect
-	github.com/strongo/validation v0.0.13 // indirect
+	github.com/strongo/analytics v0.2.10 // indirect
+	github.com/strongo/delaying v0.2.10 // indirect
+	github.com/strongo/logus v0.4.8 // indirect
+	github.com/strongo/random v0.0.3 // indirect
+	github.com/strongo/slice v0.3.14 // indirect
+	github.com/strongo/validation v0.0.16 // indirect
 	golang.org/x/sys v0.30.0 // indirect
 )
