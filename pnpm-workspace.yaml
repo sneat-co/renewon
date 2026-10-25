@@ -52,6 +52,10 @@ overrides:
   # Legacy: @angular/fire@20 pulled @schematics/angular -> @angular-devkit/schematics
   # at 20.3.32. Kept at 22.1.5 for compatibility; no longer needed post-0.27.
   '@angular-devkit/schematics': 22.2.4
+  # Angular 22.2.x imports `encodeRangeMappings` from `@jridgewell/sourcemap-codec`.
+  # The 1.5.x build does not expose that named export in ESM and breaks the build;
+  # keep the compatible 1.6.x release for all workspace consumers.
+  '@jridgewell/sourcemap-codec': 1.6.0
   # eslint family: hold at the last release old enough to pass the CI
   # minimum-release-age policy (Renovate merged newer patches too early, before
   # the shared 3-day gate landed). Droppable once the lockfile ages past them.
