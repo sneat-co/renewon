@@ -47,8 +47,5 @@
         "runnerConfig": "libs/extensions/renewon/runtime/vitest.config.ts"
       }
     },
-    "lint": {
-      "executor": "@nx/eslint:lint"
-    }
   }
 }
