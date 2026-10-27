@@ -26,7 +26,7 @@
     "@sneat/space-services": "^0.27.2",
     "@sneat/ui": "^0.27.2",
     "@sneat/extension-renewon-contract": "^0.2.0",
-    "vitest": "^4.0.9"
+    "vitest": "^4.0.9 || ^5.0.0"
   },
   "sideEffects": false
 }
