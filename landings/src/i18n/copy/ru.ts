@@ -225,6 +225,7 @@ export const ru: Copy = {
         { label: 'Как вписывается', href: '/ru/#connections' },
         { label: 'Что уже готово', href: '/ru/#status' },
         { label: 'Приватность', href: '/ru/privacy/' },
+        { label: 'Технологии', href: '/ru/about/tech-stack/' },
         { label: 'Открыть приложение', href: '/login' },
       ],
     },

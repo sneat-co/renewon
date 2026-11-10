@@ -1,0 +1,100 @@
+---
+import GradientHero from './GradientHero.astro';
+import { localeHref, type LangCode } from '../i18n/languages';
+
+interface Props { locale: LangCode }
+const { locale } = Astro.props;
+
+const translations = {
+  en: {
+    breadcrumb: 'Tech stack',
+    title: 'The tools behind calmer renewals',
+    lede: 'A renewal has a date, a provider and often a document or something it covers. RenewOn uses the Sneat platform to keep those facts together, so tracking what you add today can grow into useful connections over time.',
+    sections: [
+      {
+        title: 'A readable public site',
+        text: 'Astro builds these pages as static HTML. English and Russian routes have their own addresses, metadata and language links, so you can read about the product before opening the app.',
+        links: [{ label: 'Astro', href: 'https://astro.build/' }],
+      },
+      {
+        title: 'A place to track what matters',
+        text: 'Angular and Ionic power the app interface, with shared Sneat libraries for familiar controls. You can track renewals you enter today. Inbox discovery and automatic price watching are still being built.',
+        links: [
+          { label: 'Angular', href: 'https://angular.dev/' },
+          { label: 'Ionic', href: 'https://ionicframework.com/' },
+        ],
+      },
+      {
+        title: 'Shared data, one deployment',
+        text: 'Go services use DALgo for data access. The public pages and app are assembled into one Cloudflare Workers static assets deployment. That foundation gives renewal facts a place alongside the rest of a Sneat space as connections are built.',
+        links: [
+          { label: 'Go', href: 'https://go.dev/' },
+          { label: 'DALgo', href: 'https://github.com/dal-go/dalgo' },
+          { label: 'Cloudflare Workers static assets', href: 'https://developers.cloudflare.com/workers/static-assets/' },
+        ],
+      },
+    ],
+    source: 'Explore the RenewOn source on GitHub',
+    home: 'Back to RenewOn',
+  },
+  ru: {
+    breadcrumb: 'Технологии',
+    title: 'Технологии, которые помогают помнить о продлениях',
+    lede: 'У продления есть дата, поставщик, а часто и документ или вещь, которой оно касается. RenewOn опирается на платформу Sneat, чтобы хранить эти факты вместе. Сейчас вы можете вести продления, которые добавляете сами; связи между ними будут развиваться.',
+    sections: [
+      {
+        title: 'Понятный сайт',
+        text: 'Astro собирает эти страницы в статический HTML. У английской и русской версий свои адреса, метаданные и ссылки для переключения языка — о продукте можно узнать до входа в приложение.',
+        links: [{ label: 'Astro', href: 'https://astro.build/' }],
+      },
+      {
+        title: 'Место для важных дат',
+        text: 'Интерфейс приложения работает на Angular и Ionic, а общие библиотеки Sneat дают ему привычные элементы. Уже сейчас можно вести продления, добавленные вручную. Поиск в почте и автоматическое отслеживание цен пока в разработке.',
+        links: [
+          { label: 'Angular', href: 'https://angular.dev/' },
+          { label: 'Ionic', href: 'https://ionicframework.com/' },
+        ],
+      },
+      {
+        title: 'Общие данные и единый выпуск',
+        text: 'Сервисы на Go используют DALgo для работы с данными. Сайт и приложение собираются в один выпуск на Cloudflare Workers со статическими ресурсами. Так сведения о продлениях смогут вписаться в остальное пространство Sneat по мере развития связей.',
+        links: [
+          { label: 'Go', href: 'https://go.dev/' },
+          { label: 'DALgo', href: 'https://github.com/dal-go/dalgo' },
+          { label: 'Cloudflare Workers', href: 'https://developers.cloudflare.com/workers/static-assets/' },
+        ],
+      },
+    ],
+    source: 'Исходный код RenewOn на GitHub',
+    home: 'На главную RenewOn',
+  },
+};
+const t = translations[locale];
+---
+
+<GradientHero compact>
+  <p class="breadcrumb"><a href={localeHref(locale, '/')}>RenewOn</a> · {t.breadcrumb}</p>
+  <h1>{t.title}</h1>
+  <p class="lede">{t.lede}</p>
+</GradientHero>
+
+{t.sections.map((section, index) => (
+  <section class:list={['section', { 'section-tint': index % 2 === 0 }]}>
+    <div class="container container-narrow">
+      <h2>{section.title}</h2>
+      <p>{section.text}</p>
+      <p class="resources">{section.links.map((link, i) => <><a href={link.href}>{link.label}</a>{i < section.links.length - 1 && ' · '}</>)}</p>
+    </div>
+  </section>
+))}
+
+<section class="section">
+  <div class="container container-narrow">
+    <p><a href="https://github.com/sneat-co/renewon">{t.source}</a> · <a href={localeHref(locale, '/')}>{t.home}</a></p>
+  </div>
+</section>
+
+<style>
+  h2 { margin-bottom: var(--space-2); }
+  .resources { font-size: 0.9rem; }
+</style>

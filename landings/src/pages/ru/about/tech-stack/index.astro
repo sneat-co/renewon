@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import TechStack from '../../../../components/TechStack.astro';
+
+const url = 'https://renewon.app/ru/about/tech-stack/';
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'AboutPage', name: 'Технологии RenewOn', url, inLanguage: 'ru', isPartOf: { '@type': 'WebSite', name: 'RenewOn', url: 'https://renewon.app/' } },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'RenewOn', item: 'https://renewon.app/ru/' },
+      { '@type': 'ListItem', position: 2, name: 'Технологии', item: url },
+    ] },
+  ],
+};
+---
+
+<BaseLayout
+  locale="ru"
+  title="Технологии — RenewOn"
+  description="Как Astro, Angular, Ionic, Go, DALgo и Cloudflare помогают RenewOn вести продления и связывать их с остальным пространством Sneat."
+  jsonld={jsonld}
+>
+  <TechStack locale="ru" />
+</BaseLayout>
