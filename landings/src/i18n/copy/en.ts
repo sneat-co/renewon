@@ -224,6 +224,7 @@ export const en: Copy = {
         { label: 'How it fits', href: '/#connections' },
         { label: 'What’s real', href: '/#status' },
         { label: 'Privacy', href: '/en/privacy/' },
+        { label: 'Tech stack', href: '/en/about/tech-stack/' },
         { label: 'Open the app', href: '/login' },
       ],
     },
