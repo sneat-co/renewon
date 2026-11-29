@@ -11,8 +11,8 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/dal-go/dalgo/adapters/dalgo2memory"
 	"github.com/sneat-co/renewon/backend/renewon"
+	"github.com/sneat-co/sneat-go-core/sneatmemdb"
 )
 
 // devIdentity treats every request as a fixed dev user (no real auth locally).
@@ -30,13 +30,12 @@ var startServer = func(addr string, handler http.Handler) error {
 }
 
 func newServer() (*http.ServeMux, string) {
-	// dalgo2memory.New(FirestoreProfile()) rather than
-	// sneatcoretesting.NewInMemoryTestDB(): sneatcoretesting is test-only
-	// infrastructure and must not be imported by this dev/E2E server binary's
-	// production dependency graph. FirestoreProfile still names the real
-	// backend this in-memory store stands in for, matching the fleet's other
-	// call sites.
-	store := renewon.NewDalgoStore(dalgo2memory.New(dalgo2memory.FirestoreProfile()))
+	// sneatmemdb.New() rather than sneatcoretesting.NewInMemoryTestDB():
+	// sneatcoretesting is test-only infrastructure and must not be imported by
+	// this dev/E2E server binary's production dependency graph. sneatmemdb
+	// gives the same Firestore semantics as the real backend this in-memory
+	// store stands in for.
+	store := renewon.NewDalgoStore(sneatmemdb.New())
 	svc := renewon.NewService(store, devAccess{})
 	handler := renewon.NewHandler(svc, devIdentity{})
 
